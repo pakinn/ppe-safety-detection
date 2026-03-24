@@ -105,6 +105,23 @@ def clear_ng_alerts():
     webcam.clear_ng_alerts()
     return {"status": "cleared"}
 
+# Serve Next.js static
+# static_path = Path("./out")
+# if static_path.exists():
+#     app.mount("/_next", StaticFiles(directory="./out/_next"), name="next-static")
+
+#     @app.get("/{full_path:path}")
+#     async def serve_nextjs(full_path: str):
+#         if not full_path or full_path.startswith("api/"):
+#             return FileResponse(static_path / "index.html")
+#         file_path = static_path / full_path
+#         if file_path.is_file():
+#             return FileResponse(file_path)
+#         html_path = static_path / f"{full_path}.html"
+#         if html_path.is_file():
+#             return FileResponse(html_path)
+#         return FileResponse(static_path / "index.html")
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run("main:app", host="0.0.0.0", port=8080, reload=True)
