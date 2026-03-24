@@ -10,6 +10,15 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --ok: #059669;       
+  --ng: #dc2626;       
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --border: rgba(0, 0, 0, 0.08);
+  --text: #1e293b;
+  --muted: #94a3b8;
+  --mono: 'Share Tech Mono', monospace;
+  --sans: 'Barlow', sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -20,7 +29,62 @@
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
 }
+
+/* Grid background */
+.hud-bg {
+  background-image:
+    linear-gradient(rgba(5, 150, 105, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(5, 150, 105, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+} 
+ 
+/* Scanline overlay */
+.scanline::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(0, 0, 0, 0.02) 3px,
+    rgba(0, 0, 0, 0.02) 6px
+  );
+  pointer-events: none;
+  z-index: 10;
+}
+ 
+/* Status glow */
+@keyframes glow-ok {
+  0%, 100% { box-shadow: 0 0 12px 2px rgba(5, 150, 105, 0.2); }
+  50%       { box-shadow: 0 0 24px 6px rgba(5, 150, 105, 0.4); }
+}
+@keyframes glow-ng {
+  0%, 100% { box-shadow: 0 0 12px 2px rgba(220, 38, 38, 0.25); }
+  50%       { box-shadow: 0 0 32px 8px rgba(220, 38, 38, 0.5);  }
+}
+@keyframes flicker-ng {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.4; }
+  94% { opacity: 1; }
+  97% { opacity: 0.7; }
+  98% { opacity: 1; }
+}
+@keyframes slide-in {
+  from { transform: translateX(20px); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+ 
+.status-ok  { animation: glow-ok 2s ease-in-out infinite; }
+.status-ng  { animation: glow-ng 0.8s ease-in-out infinite, flicker-ng 3s infinite; }
+.live-dot   { animation: pulse-dot 1.2s ease-in-out infinite; }
+.alert-item { animation: slide-in 0.25s ease-out forwards; }
