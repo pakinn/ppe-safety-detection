@@ -2,8 +2,10 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from fastapi.responses import StreamingResponse, JSONResponse, Response  
 import asyncio
+import os
 
 from config import settings
 from detection import TwoStageDetector, WebcamManager
@@ -106,21 +108,11 @@ def clear_ng_alerts():
     return {"status": "cleared"}
 
 # Serve Next.js static
-# static_path = Path("./out")
-# if static_path.exists():
-#     app.mount("/_next", StaticFiles(directory="./out/_next"), name="next-static")
-
-#     @app.get("/{full_path:path}")
-#     async def serve_nextjs(full_path: str):
-#         if not full_path or full_path.startswith("api/"):
-#             return FileResponse(static_path / "index.html")
-#         file_path = static_path / full_path
-#         if file_path.is_file():
-#             return FileResponse(file_path)
-#         html_path = static_path / f"{full_path}.html"
-#         if html_path.is_file():
-#             return FileResponse(html_path)
-#         return FileResponse(static_path / "index.html")
+STATIC_DIR = "out"
+if os.path.exists(STATIC_DIR) and os.path.isdir(STATIC_DIR):
+    app.mount("/", StaticFiles(directory=STATIC_DIR, html=True), name="static")
+else:
+    print(f"Warning: The '{STATIC_DIR}' directory was not found. Please run 'npm run build' in your Next.js project to generate the static files.")
 
 if __name__ == "__main__":
     import uvicorn
